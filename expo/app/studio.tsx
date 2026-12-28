@@ -179,9 +179,11 @@ function StudioForm({ saved, mirror }: { saved: StreamSetup; mirror: boolean }) 
         <View className="mx-margin mt-group rounded-card bg-card px-inset py-item">
           <Toggle label="Chat" detail="Let viewers write while you're live" value={chat} onChange={setChat} />
         </View>
-        <Text className="px-margin pt-item text-[15px] leading-[20px] text-muted-foreground">
-          Going live isn't connected yet. Your setup is kept on this phone, ready for when it is.
-        </Text>
+        <View className="px-margin pt-item">
+          <Button variant="tinted" onPress={() => router.push("/destinations")}>
+            Choose destinations
+          </Button>
+        </View>
       </ScrollView>
       <View className="bg-background px-margin pt-item" style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
         <View style={readable}>

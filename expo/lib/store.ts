@@ -1,6 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSyncExternalStore } from "react";
 
+import { type DestinationEntry, destinations as allDestinations } from "./destinations";
+import { clearSecrets } from "./vault";
 import { type AppData, cleanSources, emptyData, type Prefs, type Profile, type StreamSetup } from "./channel";
 
 const KEY = "gaki.data.v1";
@@ -26,6 +28,7 @@ AsyncStorage.getItem(KEY)
       profile: { ...emptyData.profile, ...saved.profile },
       setup: { ...setup, sources: cleanSources(setup.sources), layout: setup.layout === "split" ? "split" : "pip" },
       prefs: { ...emptyData.prefs, ...saved.prefs },
+      destinations: { ...saved.destinations },
     };
   })
   .catch(() => {})
@@ -67,6 +70,17 @@ export function savePrefs(prefs: Partial<Prefs>) {
   set({ ...data, prefs: { ...data.prefs, ...prefs } });
 }
 
+export function saveDestination(id: string, entry: DestinationEntry) {
+  set({ ...data, destinations: { ...data.destinations, [id]: entry } });
+}
+
+export function removeDestination(id: string) {
+  const { [id]: _removed, ...rest } = data.destinations;
+  set({ ...data, destinations: rest });
+  void clearSecrets(id);
+}
+
 export function eraseEverything() {
   set(emptyData);
+  allDestinations.forEach((d) => void clearSecrets(d.id));
 }

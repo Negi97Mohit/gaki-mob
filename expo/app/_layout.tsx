@@ -105,6 +105,8 @@ export default function RootLayout() {
                     <Stack.Screen name="stream/mine" options={{ ...headed, title: "Your stream" }} />
                     <Stack.Screen name="category/[id]" options={{ ...headed, title: "" }} />
                     <Stack.Screen name="edit-profile" options={{ ...headed, title: "Edit profile" }} />
+                    <Stack.Screen name="destinations/index" options={{ ...headed, title: "Destinations" }} />
+                    <Stack.Screen name="destinations/[id]" options={{ ...headed, title: "" }} />
                     <Stack.Screen name="settings" options={{ ...headed, title: "Settings" }} />
                   </Stack>
                 </ExpandHost>

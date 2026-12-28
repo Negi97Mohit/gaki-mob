@@ -1,17 +1,29 @@
 import { router } from "expo-router";
-import { ScrollView, Text, View } from "react-native";
+import { useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Avatar } from "@/components/Avatar";
 import { OffAirStage } from "@/components/OffAirStage";
 import { Button } from "@/components/ui/Button";
 import { describePicture, findCategory, hasStream } from "@/lib/channel";
+import { goLivePlan, nameList } from "@/lib/destinations";
 import { readable } from "@/lib/layout";
 import { useAppData } from "@/lib/store";
 
 export default function YourStreamScreen() {
   const insets = useSafeAreaInsets();
-  const { profile, setup } = useAppData();
+  const { profile, setup, destinations } = useAppData();
+  const [notice, setNotice] = useState<string | null>(null);
+  const plan = goLivePlan(destinations);
+  const chosen = [...plan.ready, ...plan.unfinished];
+
+  // Go live takes every chosen destination at once, or says plainly why it can't.
+  const goLive = () => {
+    if (chosen.length === 0) setNotice("Choose where to stream first.");
+    else if (plan.unfinished.length > 0) setNotice(`${nameList(plan.unfinished)} still ${plan.unfinished.length === 1 ? "needs" : "need"} details before you can go live.`);
+    else setNotice(`You're not live. GAKI can't send your stream to ${nameList(plan.ready)} yet: broadcasting isn't connected.`);
+  };
 
   if (!hasStream(setup)) {
     return (
@@ -29,10 +41,11 @@ export default function YourStreamScreen() {
 
   const named = profile.name.trim().length > 0;
   return (
+    <View className="flex-1 bg-background">
     <ScrollView
-      className="flex-1 bg-background"
+      className="flex-1"
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={[readable, { paddingBottom: insets.bottom + 32 }]}
+      contentContainerStyle={[readable, { paddingBottom: 32 }]}
     >
       <OffAirStage
         className="mx-margin mt-item"
@@ -65,6 +78,10 @@ export default function YourStreamScreen() {
         <Fact label="Picture" value={describePicture(setup.sources, setup.layout)} />
         <View className="h-hairline bg-border" />
         <Fact label="Chat" value={setup.chat ? "Opens when you're live" : "Off for this stream"} />
+        <View className="h-hairline bg-border" />
+        <Pressable accessibilityRole="button" onPress={() => router.push("/destinations")} className="active:opacity-70">
+          <Fact label="Streaming to" value={chosen.length > 0 ? nameList(chosen) : "Nowhere yet. Choose destinations"} />
+        </Pressable>
       </View>
 
       <View className="px-margin pt-group">
@@ -73,6 +90,19 @@ export default function YourStreamScreen() {
         </Button>
       </View>
     </ScrollView>
+      <View className="gap-item px-margin pt-item" style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
+        <View style={readable} className="gap-item">
+          {notice ? (
+            <Text accessibilityRole="alert" className="text-[15px] leading-[20px] text-foreground">
+              {notice}
+            </Text>
+          ) : null}
+          <Button className="min-h-[52px]" onPress={goLive}>
+            Go live
+          </Button>
+        </View>
+      </View>
+    </View>
   );
 }
 

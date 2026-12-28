@@ -1,5 +1,7 @@
 // What a GAKI channel is made of. No react-native imports here, so `bun test` can run it.
 
+import type { DestinationEntries } from "./destinations";
+
 export const categories = [
   { id: "gaming", name: "Gaming", sf: "gamecontroller.fill", md: "sports_esports" },
   { id: "music", name: "Music", sf: "music.note", md: "music_note" },
@@ -47,13 +49,14 @@ export type StreamSetup = {
   savedAt: number | null;
 };
 export type Prefs = { mirror: boolean };
-export type AppData = { profile: Profile; setup: StreamSetup; prefs: Prefs };
+export type AppData = { profile: Profile; setup: StreamSetup; prefs: Prefs; destinations: DestinationEntries };
 
 /** A fresh install: nothing is filled in for the person. */
 export const emptyData: AppData = {
   profile: { name: "", handle: "", bio: "" },
   setup: { title: "", category: null, chat: true, sources: ["camera"], layout: "pip", savedAt: null },
   prefs: { mirror: true },
+  destinations: {},
 };
 
 export const HANDLE_MAX = 24;
