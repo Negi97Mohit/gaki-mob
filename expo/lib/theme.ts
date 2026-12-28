@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, type Theme } from "expo-router";
+import { DarkTheme, type Theme } from "expo-router";
 import { colorScheme, useColorScheme } from "nativewind";
 import { type ColorValue, DynamicColorIOS, Platform, StyleSheet } from "react-native";
 
@@ -11,40 +11,25 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
-export const palette = {
-  light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
-  },
-  dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
-  },
-} as const;
+// GAKI is dark in both appearances: the app is a studio after dark.
+const studio = {
+    background: "#090b0b",
+    foreground: "#f1f5f4",
+    card: "#131717",
+    cardForeground: "#f1f5f4",
+    primary: "#48d4ca",
+    primaryForeground: "#03201d",
+    secondary: "#1d2323",
+    secondaryForeground: "#f1f5f4",
+    muted: "#1d2323",
+    mutedForeground: "#9ba7a5",
+    destructive: "#ff5a4f",
+    destructiveForeground: "#1f0502",
+    border: "#272e2d",
+    input: "#1d2323",
+  } as const;
+
+export const palette = { light: studio, dark: studio } as const;
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
@@ -85,6 +70,9 @@ function navigationTheme(scheme: ColorScheme, base: Theme): Theme {
 }
 
 export const navigationThemes: Record<ColorScheme, Theme> = {
-  light: navigationTheme("light", DefaultTheme),
+  light: navigationTheme("light", DarkTheme),
   dark: navigationTheme("dark", DarkTheme),
 };
+
+/** The red of a camera's tally lamp: only ever on something that is on air. */
+export const tally = "#ff3b30";

@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Remix of iPhone App Starter",
+    "name": "GAKI",
     "slug": "p00339d62db0c4ee8900133889e5bc1c8",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "p00339d62db0c4ee8900133889e5bc1c8",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,15 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "GAKI shows your camera in the studio so you can frame your stream before you go on air.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "android": {
       "package": "app.iphoneappstarter.fxht5g"
