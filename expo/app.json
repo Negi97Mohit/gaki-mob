@@ -1,21 +1,17 @@
 {
   "expo": {
-    "name": "GAKI",
-    "slug": "p00339d62db0c4ee8900133889e5bc1c8",
+    "name": "Remix of Remix of iPhone App S",
+    "slug": "p84e034472d1145fdaf1de47d98fc7df3",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "scheme": "p00339d62db0c4ee8900133889e5bc1c8",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "scheme": "p84e034472d1145fdaf1de47d98fc7df3",
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.iphoneappstarter.fxht5g"
+      "bundleIdentifier": "app.iphoneappstarter.p67hrp"
     },
     "web": {
       "bundler": "metro",
@@ -39,7 +35,7 @@
       ]
     ],
     "android": {
-      "package": "app.iphoneappstarter.fxht5g"
+      "package": "app.iphoneappstarter.p67hrp"
     }
   }
 }
