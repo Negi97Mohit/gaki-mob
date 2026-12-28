@@ -1,10 +1,10 @@
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { Avatar } from "@/components/Avatar";
+import { OffAirStage } from "@/components/OffAirStage";
 import { TabActionFab } from "@/components/tab-action";
 import { Button } from "@/components/ui/Button";
 import { Shelf } from "@/components/ui/Shelf";
@@ -15,9 +15,6 @@ import { symbolProps } from "@/lib/symbols";
 import { useTabInsets } from "@/lib/tab-insets";
 import { tabAction } from "@/lib/tabs";
 import { useThemeColors } from "@/lib/theme";
-
-// What a machine prints: the lamp's own lettering.
-const lampFace = Platform.select({ ios: "Menlo", default: "monospace" });
 
 export default function LiveScreen() {
   const colors = useThemeColors();
@@ -41,38 +38,11 @@ export default function LiveScreen() {
           Live now
         </Text>
 
-        <View
-          className="mx-margin mt-inset overflow-hidden rounded-hero border-hairline border-foreground/10 bg-card"
-          style={{ aspectRatio: 4 / 3 }}
-        >
-          <Image
-            source={require("../../assets/studio-off-air.jpg")}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-            contentPosition="right"
-            transition={200}
-            accessibilityElementsHidden
-          />
-          <LinearGradient
-            colors={[`${colors.background}00`, `${colors.background}f2`]}
-            locations={[0.25, 0.92]}
-            style={StyleSheet.absoluteFill}
-          />
-          <View className="flex-1 justify-between p-inset">
-            <View className="flex-row items-center gap-stack">
-              <View className="border-muted-foreground" style={{ width: 10, height: 10, borderRadius: 5, borderWidth: 1.5 }} />
-              <Text style={{ fontFamily: lampFace, letterSpacing: 2 }} className="text-[13px] text-muted-foreground">
-                OFF AIR
-              </Text>
-            </View>
-            <View className="gap-inline">
-              <Text className="text-[22px] font-bold leading-[28px] text-foreground">No one is live right now</Text>
-              <Text className="text-[15px] leading-[20px] text-muted-foreground">
-                Streams appear here the moment someone goes on air.
-              </Text>
-            </View>
-          </View>
-        </View>
+        <OffAirStage
+          className="mx-margin mt-inset"
+          title="No one is live right now"
+          detail="Streams appear here the moment someone goes on air."
+        />
 
         <Text accessibilityRole="header" className="px-margin pt-group text-[22px] font-bold text-foreground">
           Your channel

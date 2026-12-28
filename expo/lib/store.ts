@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSyncExternalStore } from "react";
 
-import { type AppData, emptyData, type Prefs, type Profile, type StreamSetup } from "./channel";
+import { type AppData, cleanSources, emptyData, type Prefs, type Profile, type StreamSetup } from "./channel";
 
 const KEY = "gaki.data.v1";
 
@@ -15,20 +15,31 @@ function set(next: AppData, persist = true) {
 }
 
 // Read once at launch; screens draw with the empty defaults until it answers.
+let loaded = false;
+
 AsyncStorage.getItem(KEY)
   .then((raw) => {
     if (!raw) return;
     const saved = JSON.parse(raw) as Partial<AppData>;
-    set(
-      {
-        profile: { ...emptyData.profile, ...saved.profile },
-        setup: { ...emptyData.setup, ...saved.setup },
-        prefs: { ...emptyData.prefs, ...saved.prefs },
-      },
-      false,
-    );
+    const setup = { ...emptyData.setup, ...saved.setup };
+    data = {
+      profile: { ...emptyData.profile, ...saved.profile },
+      setup: { ...setup, sources: cleanSources(setup.sources), layout: setup.layout === "split" ? "split" : "pip" },
+      prefs: { ...emptyData.prefs, ...saved.prefs },
+    };
   })
-  .catch(() => {});
+  .catch(() => {})
+  .finally(() => {
+    loaded = true;
+    listeners.forEach((listener) => listener());
+  });
+
+const isLoaded = () => loaded;
+
+/** False for the first moment after launch, until what was saved on this phone has been read. */
+export function useLoaded(): boolean {
+  return useSyncExternalStore(subscribe, isLoaded, isLoaded);
+}
 
 function subscribe(listener: () => void) {
   listeners.add(listener);

@@ -1,6 +1,16 @@
 import { describe, expect, test } from "bun:test";
 
-import { emptyData, hasStream, initials, normalizeHandle, setupGaps } from "./channel";
+import {
+  cleanSources,
+  describePicture,
+  emptyData,
+  hasStream,
+  initials,
+  normalizeHandle,
+  setupGaps,
+  swapSources,
+  toggleSource,
+} from "./channel";
 
 describe("no made-up content", () => {
   test("a fresh install has no name, handle, bio or stream filled in", () => {
@@ -20,7 +30,7 @@ describe("stream setup", () => {
   });
 
   test("counts as a stream only once saved", () => {
-    const setup = { title: "Late set", category: "music" as const, chat: true, savedAt: null };
+    const setup = { ...emptyData.setup, title: "Late set", category: "music" as const };
     expect(hasStream(setup)).toBe(false);
     expect(hasStream({ ...setup, savedAt: 1 })).toBe(true);
   });
@@ -37,5 +47,35 @@ describe("profile", () => {
     expect(initials("mohit negi")).toBe("MN");
     expect(initials("  Mohit ")).toBe("M");
     expect(initials("")).toBe("");
+  });
+});
+
+describe("stream sources", () => {
+  test("the camera, the phone screen and the desktop screen can each be the picture on their own", () => {
+    expect(toggleSource(["camera"], "phone").sources).toEqual(["camera", "phone"]);
+    expect(toggleSource(["camera", "phone"], "camera").sources).toEqual(["phone"]);
+    expect(toggleSource(["phone"], "desktop").sources).toEqual(["phone", "desktop"]);
+    expect(toggleSource(["phone", "desktop"], "phone").sources).toEqual(["desktop"]);
+  });
+
+  test("a stream keeps at least one source and combines at most two", () => {
+    expect(toggleSource(["camera"], "camera")).toEqual({ sources: ["camera"], refused: "last" });
+    expect(toggleSource(["camera", "phone"], "desktop")).toEqual({ sources: ["camera", "phone"], refused: "full" });
+  });
+
+  test("swapping makes the second source the main picture", () => {
+    expect(swapSources(["camera", "desktop"])).toEqual(["desktop", "camera"]);
+    expect(swapSources(["camera"])).toEqual(["camera"]);
+  });
+
+  test("the picture is described by its sources and format", () => {
+    expect(describePicture(["phone"], "pip")).toBe("Phone screen");
+    expect(describePicture(["desktop", "camera"], "pip")).toBe("Desktop screen with camera, picture in picture");
+    expect(describePicture(["camera", "phone"], "split")).toBe("Camera and phone screen, side by side");
+  });
+
+  test("saved sources are cleaned to known ones", () => {
+    expect(cleanSources(["phone", "phone", "nope", "desktop", "camera"])).toEqual(["phone", "desktop"]);
+    expect(cleanSources(undefined)).toEqual(["camera"]);
   });
 });

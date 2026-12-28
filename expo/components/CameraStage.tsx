@@ -6,6 +6,7 @@ import { Linking, Platform, Pressable, StyleSheet, Text, View } from "react-nati
 import { Button } from "@/components/ui/Button";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 // The camera is a native part: an app installed before it was added does not have it, so it is loaded only when present.
 const present = Platform.OS === "web" || requireOptionalNativeModule("ExpoCamera") != null;
@@ -14,19 +15,19 @@ const camera = present ? (require("expo-camera") as typeof import("expo-camera")
 type Props = {
   /** Flip the front camera's picture like a mirror. */
   mirror: boolean;
-  /** Distance of the switch-camera button from the top of the stage. */
-  controlTop?: number;
+  /** A small tile: the icon and one line, the whole tile the button. */
+  compact?: boolean;
 };
 
 /** The person's own camera, filling its parent. It stays off until they turn it on. */
 export function CameraStage(props: Props) {
   if (!camera) {
-    return <Off title="The camera isn't available yet" body="Update GAKI to see yourself here." />;
+    return <Off compact={props.compact} title="Camera unavailable" body="Update GAKI to see yourself here." />;
   }
   return <Stage module={camera} {...props} />;
 }
 
-function Stage({ module, mirror, controlTop = 12 }: Props & { module: NonNullable<typeof camera> }) {
+function Stage({ module, mirror, compact }: Props & { module: NonNullable<typeof camera> }) {
   const colors = useThemeColors();
   const [permission, request] = module.useCameraPermissions();
   const [on, setOn] = useState(false);
@@ -49,8 +50,7 @@ function Stage({ module, mirror, controlTop = 12 }: Props & { module: NonNullabl
           accessibilityRole="button"
           accessibilityLabel="Switch camera"
           onPress={() => setFacing((f) => (f === "front" ? "back" : "front"))}
-          className="absolute right-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-background/60 active:bg-background/80"
-          style={{ top: controlTop }}
+          className="absolute right-2 top-2 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-background/60 active:bg-background/80"
         >
           <SymbolView
             {...symbolProps("arrow.triangle.2.circlepath.camera", { android: "cameraswitch" })}
@@ -65,9 +65,16 @@ function Stage({ module, mirror, controlTop = 12 }: Props & { module: NonNullabl
   if (failed) {
     return (
       <Off
-        title="The camera couldn't start"
+        compact={compact}
+        title="Camera couldn't start"
         body="Another app may be using it."
-        action={{ label: "Try again", onPress: () => { setFailed(false); setOn(true); } }}
+        action={{
+          label: "Try again",
+          onPress: () => {
+            setFailed(false);
+            setOn(true);
+          },
+        }}
       />
     );
   }
@@ -75,6 +82,7 @@ function Stage({ module, mirror, controlTop = 12 }: Props & { module: NonNullabl
   if (permission && !permission.granted && !permission.canAskAgain) {
     return (
       <Off
+        compact={compact}
         title="Camera access is off"
         body="Allow the camera for GAKI in Settings to see yourself here."
         action={Platform.OS === "web" ? undefined : { label: "Open Settings", onPress: () => void Linking.openSettings() }}
@@ -84,6 +92,7 @@ function Stage({ module, mirror, controlTop = 12 }: Props & { module: NonNullabl
 
   return (
     <Off
+      compact={compact}
       title="Camera is off"
       body="Turn it on to frame your shot. Nothing is sent anywhere."
       action={{
@@ -97,8 +106,25 @@ function Stage({ module, mirror, controlTop = 12 }: Props & { module: NonNullabl
   );
 }
 
-function Off({ title, body, action }: { title: string; body: string; action?: { label: string; onPress: () => void } }) {
+type OffProps = { compact?: boolean; title: string; body: string; action?: { label: string; onPress: () => void } };
+
+function Off({ compact, title, body, action }: OffProps) {
   const colors = useThemeColors();
+  if (compact) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={action ? action.label : title}
+        disabled={!action}
+        onPress={action?.onPress}
+        style={StyleSheet.absoluteFill}
+        className={cn("items-center justify-center gap-inline bg-secondary px-stack", action && "active:bg-muted/70")}
+      >
+        <SymbolView {...symbolProps("video.slash.fill", { android: "videocam_off" })} size={22} tintColor={colors.mutedForeground} />
+        <Text className="text-center text-[13px] text-muted-foreground">{title}</Text>
+      </Pressable>
+    );
+  }
   return (
     <View style={StyleSheet.absoluteFill} className="items-center justify-center gap-stack bg-card px-group">
       <SymbolView {...symbolProps("video.slash.fill", { android: "videocam_off" })} size={34} tintColor={colors.mutedForeground} />

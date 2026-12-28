@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Remix of Remix of iPhone App S",
+    "name": "GAKI",
     "slug": "p84e034472d1145fdaf1de47d98fc7df3",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "scheme": "p84e034472d1145fdaf1de47d98fc7df3",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,

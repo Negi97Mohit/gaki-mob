@@ -17,7 +17,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -26,6 +26,14 @@ declare const document: {
 };
 
 const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
+
+// Screens pushed over the tabs carry the native bar with their title and the way back.
+const headed = {
+  headerShown: true,
+  headerShadowVisible: false,
+  headerBackButtonDisplayMode: "minimal",
+  headerStyle: Platform.OS === "web" ? { backgroundColor: palette.dark.background } : undefined,
+} as const;
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -91,7 +99,14 @@ export default function RootLayout() {
                       headerShown: false,
                       ...platformStackOptions,
                     }}
-                  />
+                  >
+                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="studio" options={{ ...headed, title: "Studio" }} />
+                    <Stack.Screen name="stream/mine" options={{ ...headed, title: "Your stream" }} />
+                    <Stack.Screen name="category/[id]" options={{ ...headed, title: "" }} />
+                    <Stack.Screen name="edit-profile" options={{ ...headed, title: "Edit profile" }} />
+                    <Stack.Screen name="settings" options={{ ...headed, title: "Settings" }} />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>
