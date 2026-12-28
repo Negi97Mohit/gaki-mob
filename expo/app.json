@@ -1,21 +1,17 @@
 {
   "expo": {
-    "name": "GAKI",
-    "slug": "pcda3c94364a6405ca1593ecdd82290d9",
+    "name": "Remix of Remix of Remix of Rem",
+    "slug": "pac0937d3770a453aa32742c2efc9a9b9",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "scheme": "pcda3c94364a6405ca1593ecdd82290d9",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "scheme": "pac0937d3770a453aa32742c2efc9a9b9",
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.iphoneappstarter.rct89n"
+      "bundleIdentifier": "app.iphoneappstarter.tqqg4n"
     },
     "web": {
       "bundler": "metro",
@@ -40,7 +36,7 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.iphoneappstarter.rct89n"
+      "package": "app.iphoneappstarter.tqqg4n"
     }
   }
 }
