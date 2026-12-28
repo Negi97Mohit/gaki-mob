@@ -36,7 +36,8 @@
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.iphoneappstarter.rct89n"
