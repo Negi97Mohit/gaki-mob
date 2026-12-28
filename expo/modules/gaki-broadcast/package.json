@@ -1,0 +1,6 @@
+{
+  "name": "gaki-broadcast",
+  "version": "1.0.0",
+  "description": "Sends the phone's camera and microphone to several streaming servers at once.",
+  "private": true
+}
