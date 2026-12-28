@@ -12,6 +12,14 @@ import { cn } from "@/lib/utils";
 const present = Platform.OS === "web" || requireOptionalNativeModule("ExpoCamera") != null;
 const camera = present ? (require("expo-camera") as typeof import("expo-camera")) : null;
 
+// The camera moves between the main picture and the inset as the layout changes: it stays on, facing the same way.
+const kept: { on: boolean; facing: "front" | "back" } = { on: false, facing: "front" };
+
+/** Turns the camera off again, for when the person leaves the studio. */
+export function releaseCamera() {
+  kept.on = false;
+}
+
 type Props = {
   /** Flip the front camera's picture like a mirror. */
   mirror: boolean;
@@ -30,9 +38,17 @@ export function CameraStage(props: Props) {
 function Stage({ module, mirror, compact }: Props & { module: NonNullable<typeof camera> }) {
   const colors = useThemeColors();
   const [permission, request] = module.useCameraPermissions();
-  const [on, setOn] = useState(false);
+  const [on, setOnState] = useState(kept.on);
   const [failed, setFailed] = useState(false);
-  const [facing, setFacing] = useState<"front" | "back">("front");
+  const [facing, setFacingState] = useState(kept.facing);
+  const setOn = (value: boolean) => {
+    kept.on = value;
+    setOnState(value);
+  };
+  const setFacing = (value: "front" | "back") => {
+    kept.facing = value;
+    setFacingState(value);
+  };
 
   if (on && permission?.granted) {
     return (
@@ -49,7 +65,7 @@ function Stage({ module, mirror, compact }: Props & { module: NonNullable<typeof
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Switch camera"
-          onPress={() => setFacing((f) => (f === "front" ? "back" : "front"))}
+          onPress={() => setFacing(facing === "front" ? "back" : "front")}
           className="absolute right-2 top-2 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-background/60 active:bg-background/80"
         >
           <SymbolView

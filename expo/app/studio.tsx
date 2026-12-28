@@ -1,15 +1,17 @@
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl, Toggle } from "@/components/native";
+import { releaseCamera } from "@/components/CameraStage";
 import { StreamStage } from "@/components/StreamStage";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast, useToastClearance } from "@/components/ui/Toast";
 import {
   categories,
+  findCategory,
   findSource,
   type Layout,
   setupGaps,
@@ -43,7 +45,11 @@ const BAR = 76;
 export default function StudioScreen() {
   const { setup, prefs } = useAppData();
   // Remounts once what was saved has been read, so the form starts from it.
-  return <StudioForm key={useLoaded() ? "saved" : "empty"} saved={setup} mirror={prefs.mirror} />;
+  // Arriving from a category starts the form with it chosen; nothing is saved until Save setup.
+  useEffect(() => releaseCamera, []);
+  const { category } = useLocalSearchParams<{ category?: string }>();
+  const start = findCategory(category)?.id ?? setup.category;
+  return <StudioForm key={useLoaded() ? "saved" : "empty"} saved={{ ...setup, category: start }} mirror={prefs.mirror} />;
 }
 
 function StudioForm({ saved, mirror }: { saved: StreamSetup; mirror: boolean }) {
@@ -60,8 +66,8 @@ function StudioForm({ saved, mirror }: { saved: StreamSetup; mirror: boolean }) 
 
   const toggle = (id: SourceId) => {
     const change = toggleSource(picked, id);
-    if (change.refused === "last") toast.show({ message: "A stream needs at least one source" });
-    else if (change.refused === "full") toast.show({ message: "Turn one off first: a stream combines two sources" });
+    if (change.refused === "last") toast.show({ message: "A stream needs at least one source", duration: 2500 });
+    else if (change.refused === "full") toast.show({ message: "Turn one off first: a stream combines two sources", duration: 2500 });
     else {
       tick();
       setPicked(change.sources);
@@ -148,7 +154,7 @@ function StudioForm({ saved, mirror }: { saved: StreamSetup; mirror: boolean }) 
               <Pressable
                 key={item.id}
                 accessibilityRole="radio"
-                accessibilityState={{ selected }}
+                aria-checked={selected}
                 accessibilityLabel={item.name}
                 onPress={() => {
                   tick();

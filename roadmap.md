@@ -1,5 +1,5 @@
 # Current tasks
 
-- [ ] Use the provided `icon.png` as GAKI's app icon.
-- [ ] Finish the frontend-only Home, Explore, Activity, Profile, viewer, Go Live studio, and settings flows.
-- [ ] Verify the mobile Quick view layout and visible interactions; note native-only limits.
+- [x] Go through every screen in Quick view, press every control, fix what is off.
+- [ ] Check the app on the iPhone simulator (camera needs the rebuilt app).
+- [ ] Real streams, sign-in, screen sharing and going live: need a backend and a broadcasting service (not started).

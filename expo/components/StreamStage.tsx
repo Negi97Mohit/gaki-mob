@@ -33,7 +33,10 @@ export function StreamStage({ sources, layout, mirror }: Props) {
         </View>
       ) : (
         <View className="flex-1">
-          <Tile source={main} mirror={mirror} />
+          {/* With an inset in the corner, the main picture's own controls sit in the clear band above it. */}
+          <View style={second ? { height: "52%" } : { flex: 1 }}>
+            <Tile source={main} mirror={mirror} />
+          </View>
           {second ? (
             <View
               className="absolute overflow-hidden border-hairline border-foreground/20"

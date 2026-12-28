@@ -4,7 +4,6 @@ import { Text, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { findCategory } from "@/lib/channel";
-import { chooseCategory } from "@/lib/store";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
@@ -37,10 +36,7 @@ export default function CategoryScreen() {
       </Text>
       <Button
         className="mt-item px-6"
-        onPress={() => {
-          chooseCategory(category.id);
-          router.push("/studio");
-        }}
+        onPress={() => router.push({ pathname: "/studio", params: { category: category.id } })}
       >
         {`Set up a ${category.name} stream`}
       </Button>

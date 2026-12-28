@@ -63,11 +63,6 @@ export function saveSetup(setup: Omit<StreamSetup, "savedAt">) {
   set({ ...data, setup: { ...setup, savedAt: Date.now() } });
 }
 
-/** Keeps a category picked while browsing, so the studio opens with it chosen. */
-export function chooseCategory(category: StreamSetup["category"]) {
-  set({ ...data, setup: { ...data.setup, category } });
-}
-
 export function savePrefs(prefs: Partial<Prefs>) {
   set({ ...data, prefs: { ...data.prefs, ...prefs } });
 }
