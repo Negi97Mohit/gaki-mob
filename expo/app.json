@@ -1,21 +1,17 @@
 {
   "expo": {
-    "name": "GAKI",
-    "slug": "p84e034472d1145fdaf1de47d98fc7df3",
+    "name": "Remix of Remix of Remix of iPh",
+    "slug": "pcda3c94364a6405ca1593ecdd82290d9",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "scheme": "p84e034472d1145fdaf1de47d98fc7df3",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "scheme": "pcda3c94364a6405ca1593ecdd82290d9",
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.iphoneappstarter.p67hrp"
+      "bundleIdentifier": "app.iphoneappstarter.rct89n"
     },
     "web": {
       "bundler": "metro",
@@ -39,7 +35,7 @@
       ]
     ],
     "android": {
-      "package": "app.iphoneappstarter.p67hrp"
+      "package": "app.iphoneappstarter.rct89n"
     }
   }
 }
