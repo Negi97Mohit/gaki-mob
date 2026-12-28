@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
-    "slug": "pc66e2140f8604b8a88126696e807c7d1",
+    "name": "Remix of iPhone App Starter",
+    "slug": "p00339d62db0c4ee8900133889e5bc1c8",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "pc66e2140f8604b8a88126696e807c7d1",
+    "scheme": "p00339d62db0c4ee8900133889e5bc1c8",
     "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.pc66e2140f8604b8a88126696e807c7d1"
+      "bundleIdentifier": "app.iphoneappstarter.fxht5g"
     },
     "web": {
       "bundler": "metro",
@@ -27,7 +27,7 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.pc66e2140f8604b8a88126696e807c7d1"
+      "package": "app.iphoneappstarter.fxht5g"
     }
   }
 }
